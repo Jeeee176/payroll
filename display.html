@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payroll Output</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="display-page">
+  <div class="card">
+    <h1>Payroll Summary</h1>
+    <div id="output"></div>
+    <button id="backBtn" onclick="goBack()">← Back to Main Page</button>
+  </div>
+
+  <script>
+    const data = JSON.parse(localStorage.getItem("payrollData"));
+
+    if (data) {
+      const grossPay = data.rate * data.days;
+      const sss = grossPay * 0.05;
+      const pagibig = grossPay * 0.03;
+      const philhealth = grossPay * 0.02;
+      const tax = grossPay * 0.05;
+      const totalDeduction = sss + pagibig + philhealth + tax;
+      const netPay = grossPay - totalDeduction;
+
+      document.getElementById("output").innerHTML = `
+        <p><b>ID:</b> ${data.idnum}</p>
+        <p><b>Name:</b> ${data.lname}, ${data.fname} ${data.mname}</p>
+        <p><b>Position:</b> ${data.position}</p>
+        <hr>
+        <p><b>Rate:</b> ₱${data.rate.toFixed(2)}</p>
+        <p><b>Days Worked:</b> ${data.days}</p>
+        <p><b>Gross Pay:</b> ₱${grossPay.toFixed(2)}</p>
+        <hr>
+        <h3>Deductions</h3>
+        <p>SSS (5%): ₱${sss.toFixed(2)}</p>
+        <p>Pag-IBIG (3%): ₱${pagibig.toFixed(2)}</p>
+        <p>PhilHealth (2%): ₱${philhealth.toFixed(2)}</p>
+        <p>Tax (5%): ₱${tax.toFixed(2)}</p>
+        <hr>
+        <p><b>Total Deduction:</b> ₱${totalDeduction.toFixed(2)}</p>
+        <p><b>Net Pay:</b> ₱${netPay.toFixed(2)}</p>
+      `;
+    } else {
+      document.getElementById("output").innerHTML = "<p>No data found. Please go back.</p>";
+    }
+
+    function goBack() {
+      localStorage.removeItem("payrollData");
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+</html>
